@@ -15,7 +15,10 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
+        // Process NBN orders every 5 minutes
+        $schedule->command('applications:process-nbn-orders')
+            ->everyFiveMinutes()
+            ->withoutOverlapping();
     }
 
     /**
