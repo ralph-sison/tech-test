@@ -30,4 +30,8 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'nbn_b2b' => [
+        'endpoint' => env('NBN_B2B_ENDPOINT', 'https://icanhazdadjoke.com'),
+    ],
+
 ];

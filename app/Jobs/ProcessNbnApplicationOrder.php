@@ -58,7 +58,7 @@ class ProcessNbnApplicationOrder implements ShouldQueue
             ];
 
             // Send HTTP POST request to NBN B2B endpoint
-            $response = Http::post(config('services.nbn_b2b.endpoint', env('NBN_B2B_ENDPOINT')), $payload);
+            $response = Http::post(config('services.nbn_b2b.endpoint'), $payload);
 
             // Handle response
             if ($response->successful()) {

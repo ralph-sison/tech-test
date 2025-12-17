@@ -7,12 +7,21 @@ use App\Jobs\ProcessNbnApplicationOrder;
 use App\Models\Application;
 use App\Models\Plan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class ProcessNbnApplicationOrderJobTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Set NBN B2B endpoint for tests
+        Config::set('services.nbn_b2b.endpoint', 'https://test-nbn-api.example.com');
+    }
 
     public function test_job_successfully_processes_application_with_successful_response(): void
     {
